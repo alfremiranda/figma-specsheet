@@ -76,6 +76,11 @@ git clone https://github.com/alfremiranda/figma-specsheet.git \
 
 Or download `figma-specsheet.skill` from [Releases](../../releases) and open it with Claude.
 
+**For Figma's own agent**, use the single-file edition,
+[community/figma-specsheet.md](community/figma-specsheet.md): in the agent chat, Skills → Add
+skill → upload it, then run `/figma-specsheet`. It needs no docs kit and never edits the
+component; the full edition also creates tokens and restructures components on approval.
+
 ### Requirements
 
 - **Figma MCP server** connected, with write access (`use_figma`)
@@ -156,6 +161,7 @@ references/                       Loaded on demand, not up front
   docs-kit.md                     The reusable documentation components + YAML config block
   spec-block.md                   The `08 · Spec` contract
   sub-components.md               Public vs internal parts, and when promotion is breaking
+community/figma-specsheet.md      Single-file edition for Figma's own agent
 docs/                             README diagram and the publishing guide
 scripts/check.py                  Structure, links, orphaned references, leaked file keys
 scripts/package.sh                Builds the distributable .skill archive

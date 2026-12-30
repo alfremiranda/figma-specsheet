@@ -141,6 +141,34 @@ if claimed and int(claimed.group(1)) != len(seen):
 if not any("duplicate check ID" in e for e in errors):
     notes.append(f"{len(seen)} rubric check IDs, all unique")
 
+# 10. the Community edition is one self-contained file, within Figma's limits, and its scripts
+#     parse in every combination the instructions ask for
+COMMUNITY = ROOT / "community" / "figma-specsheet.md"
+_, front, body = COMMUNITY.read_text(encoding="utf-8").split("---\n", 2)
+desc = re.search(r"^description: (.+)$", front, re.M)
+if not 0 < len(body) <= 65536:
+    errors.append(f"community edition: {len(body)} characters of instructions; Figma accepts 65536")
+if not desc or len(desc.group(1)) > 1024:
+    errors.append("community edition: description missing or over 1024 characters")
+if re.search(r"\]\((?!https?://)", body) or "references/" in body:
+    errors.append("community edition: points at another file — Figma skills cannot carry any")
+js = dict(re.findall(r"## `(\w+)`.*?```js\n(.*?)```", body, re.S))
+content = re.search(r"### The content object.*?```js\n(.*?)```", body, re.S)
+if set(js) != {"HELPERS", "INSPECT", "BUILD", "AUDIT"} or not content:
+    errors.append("community edition: expected HELPERS, INSPECT, BUILD, AUDIT and the content object")
+else:
+    import shutil, subprocess
+    for label, code in (("INSPECT", js["HELPERS"] + js["INSPECT"]), ("AUDIT", js["HELPERS"] + js["AUDIT"]),
+                        ("BUILD", js["HELPERS"] + content.group(1) + js["BUILD"])):
+        if len(code) > 50000:
+            errors.append(f"community edition: {label} call is {len(code)} characters; use_figma accepts 50000")
+        if shutil.which("node"):
+            r = subprocess.run(["node", "--input-type=module", "--check"], text=True, capture_output=True,
+                               input="async function _() {\n" + code + "\n}")
+            if r.returncode:
+                errors.append(f"community edition: {label} does not parse: {r.stderr.strip().splitlines()[-3:]}")
+    notes.append(f"community edition ok ({len(body)} of 65536 characters)")
+
 for n in notes:
     print(f"  ok  {n}")
 for e in errors:

@@ -1,5 +1,19 @@
 # figma-specsheet — Changelog
 
+## v3.6.0 — 2026-12-30
+
+A second edition, for Figma's own agent. The full skill is unchanged.
+
+| # | Change | Reason |
+|---|---|---|
+| 133 | **New `community/figma-specsheet.md`: the skill in one file.** Builds, audits and re-audits without the docs kit, and never edits the component | Figma's custom skills are a single Markdown file with no `references/`, and accept 65,536 characters; the full skill is several times that. Figma's agent was confirmed to run Plugin API code in the same sandbox as `use_figma`, so the scripts carry the work and the prose stays short |
+| 134 | **One generated build.** The agent writes a content object; every property, token, value, state, mode and ratio on the sheet is read from the component | A stranger's file has no kit and no naming convention to rely on. Reading live is also what makes the re-audit exact: a clean sheet reports no changes, and one altered row reports exactly one |
+| 135 | **Anatomy pins choose among four gutters** | One gutter works when parts spread along one axis. A card spreads along both, and its leaders crossed other parts |
+| 136 | **`check.py` guards the edition**: size limits, no links to other files, and every script combination parses | It cannot be split, so growing past the limit is how it would break |
+| 137 | **The build script is copied, not rewritten** — `CREATE` step 4 says so, and names the only parts the agent may change | On its first real run, Figma's agent measured with the scripts but drew the sheet itself. The numbers were right; the swatches were missing and the layout was its own. With the instruction, the next build matched the scripts |
+| 138 | **The re-audit sees a variant move to a token its siblings already use** | Comparing the set of tokens per property reports nothing when one size takes another's padding: the set is unchanged. It now also compares which variants use each token, and skips that on a sheet that words variants its own way |
+| 139 | **Groups of variants are described by what they share** — `State=Disabled`, not six names | The "used by" column was the tallest thing in the token table |
+
 ## v3.5.1 — 2026-10-12
 
 Three gaps found by the first run on v3.5.0. No check changes.
