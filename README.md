@@ -76,9 +76,10 @@ git clone https://github.com/alfremiranda/figma-specsheet.git \
 
 Or download `figma-specsheet.skill` from [Releases](../../releases) and open it with Claude.
 
-**For Figma's own agent**, use the single-file edition,
-[community/figma-specsheet.md](community/figma-specsheet.md): in the agent chat, Skills → Add
-skill → upload it, then run `/figma-specsheet`. It needs no docs kit and never edits the
+**For Figma's own agent**, get the single-file edition from
+[Figma Community](https://www.figma.com/community/skill/217115/figma-specsheet), or upload
+[community/figma-specsheet.md](community/figma-specsheet.md) yourself: in the agent chat,
+Skills → Add skill. Then run `/figma-specsheet`. It needs no docs kit and never edits the
 component; the full edition also creates tokens and restructures components on approval.
 
 ### Requirements
